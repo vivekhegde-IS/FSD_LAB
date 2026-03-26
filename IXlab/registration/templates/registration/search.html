@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Search Students</title>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    </head>
+    <body>
+        <h1>Search Student</h1>
+        <input type="text" id="search" placeholder="Enter name">
+        <div id="result"></div>
+        <script>
+            $('#search').keyup(function() {
+                let query = $(this).val();
+                $.ajax({
+                    url: "{% url 'search_students' %}",
+                    data: { query: query },
+                    success: function(data) {
+                        let html = "";
+                        data.results.forEach(function(s) {
+                            html += "<p>" + s.name + "<br>" + s.email + "<br>Courses: " + s.courses.join(", ") + "</p><hr>";
+                        });
+                        $('#result').html(html);
+                    }
+                });
+            });
+        </script>
+    </body>
+</html>
+
